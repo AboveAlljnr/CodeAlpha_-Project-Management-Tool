@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ProjectFlow — A beautiful Kanban project management tool for teams. Organize tasks, collaborate in real-time, and ship faster.">
+  <title>ProjectFlow — Project Management Tool</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <nav id="navbar" class="navbar hidden">
+    <a href="#/dashboard" class="nav-brand" style="text-decoration:none">ProjectFlow</a>
+    <div class="nav-links">
+      <a href="#/dashboard" class="nav-link">Dashboard</a>
+    </div>
+    <div class="nav-user">
+      <button id="dark-toggle" class="dark-toggle" title="Toggle dark mode">🌙</button>
+      <div class="notification-bell" id="notification-bell">
+        <button id="notif-btn" class="dark-toggle" title="Notifications">🔔</button>
+        <span class="notif-badge hidden" id="notif-badge">0</span>
+        <div class="notif-dropdown hidden" id="notif-dropdown">
+          <div class="notif-header">Notifications</div>
+          <div class="notif-list" id="notif-list"><div class="notif-empty">No notifications</div></div>
+        </div>
+      </div>
+      <div class="nav-avatar" id="nav-avatar" title="Your account">?</div>
+      <span id="nav-username"></span>
+      <button id="logout-btn" class="btn btn-ghost btn-sm">Logout</button>
+    </div>
+  </nav>
+
+  <div id="toast-container"></div>
+
+  <div id="consent-banner" class="consent-banner">
+    <span>This app uses localStorage to store your authentication token and preferences. No cookies are used. By continuing, you consent to this.</span>
+    <button id="consent-got-it" class="btn btn-primary btn-sm">Got it</button>
+  </div>
+
+  <main id="app"></main>
+
+  <footer class="site-footer">
+    <span>&copy; 2026 ProjectFlow</span>
+    <a href="#/privacy">Privacy Policy</a>
+  </footer>
+
+  <script src="https://cdn.socket.io/4.7.4/socket.io.min.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/auth.js"></script>
+  <script src="/js/dashboard.js"></script>
+  <script src="/js/board.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>
